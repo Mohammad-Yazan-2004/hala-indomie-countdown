@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b1020">
+<title>الوقت الباقي لحلا حتى تحسن تاكل إندومي</title>
+<style>
+:root{--pink:#ed78bd;--lav:#c18aff;--panel:rgba(35,20,39,.76);--line:rgba(226,157,221,.2)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Tahoma,Arial,sans-serif;color:#fff}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 15%,#392039 0%,#211322 45%,#100b16 100%);display:flex;align-items:center;justify-content:center;padding:34px 16px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(255,90,170,.05),transparent 35%,rgba(169,105,255,.07));animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{to{filter:hue-rotate(35deg);transform:scale(1.08)}}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.float{position:absolute;bottom:-70px;opacity:0;animation:rise linear infinite;filter:drop-shadow(0 0 8px rgba(255,130,200,.18));user-select:none}
+@keyframes rise{0%{transform:translate3d(0,0,0) rotate(-15deg) scale(.75);opacity:0}12%{opacity:.7}50%{transform:translate3d(var(--drift),-55vh,0) rotate(15deg) scale(1.05);opacity:.85}88%{opacity:.65}100%{transform:translate3d(calc(var(--drift)*-.5),-115vh,0) rotate(40deg) scale(.8);opacity:0}}
+.wrap{position:relative;z-index:1;width:min(760px,100%);text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.045);border-radius:30px;padding:7px 15px;color:#d9c8d9;font-size:12px;box-shadow:0 4px 22px #0002}
+.dot{width:7px;height:7px;border-radius:50%;background:#e66bb9;box-shadow:0 0 12px #f58bc9;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3;transform:scale(.65)}}
+h1{font-size:clamp(25px,5vw,43px);line-height:1.5;margin:12px 0 0;font-weight:800;color:#f8eafa;text-shadow:0 5px 30px #e47ac733}
+.hero{font-size:clamp(30px,5vw,43px);line-height:1.15;letter-spacing:5px;animation:gentle 3s ease-in-out infinite}
+@keyframes gentle{50%{transform:translateY(-7px) scale(1.04)}}
+.subtitle{font-size:14px;color:#cbb9ca;margin:12px 0 24px}
+.card{background:var(--panel);border:1px solid rgba(224,166,220,.19);border-radius:23px;padding:clamp(17px,4vw,32px);box-shadow:0 24px 75px #0006,inset 0 1px 0 #ffffff0b;backdrop-filter:blur(15px)}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.unit{background:rgba(67,39,68,.42);border:1px solid rgba(222,140,211,.2);border-radius:14px;padding:19px 5px 16px;box-shadow:0 7px 20px #0002;transition:.3s}
+.unit:first-child{border-color:#a64e91}
+.num{font-size:clamp(29px,5vw,45px);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.unit:first-child .num{color:#ef8bc9}
+.unit small{display:block;color:#e5d4e5;font-size:12px;margin-top:7px}
+.progress-meta{display:flex;justify-content:space-between;gap:10px;margin:27px 0 10px;color:#cbb6cd;font-size:12px}
+.track{height:11px;border-radius:20px;background:#0e0912;border:1px solid #ffffff20;padding:2px;overflow:hidden}
+.bar{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#b77bff,#ee68b4);box-shadow:0 0 13px #d66ac8;transition:width .8s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--line);margin-top:27px;padding-top:8px}
+.stat{background:rgba(67,39,68,.35);border:1px solid rgba(222,140,211,.15);border-radius:13px;padding:13px 5px}
+.stat span{display:block;color:#cdbdce;font-size:11px;margin-bottom:7px}
+.stat strong{font-size:18px;font-variant-numeric:tabular-nums}
+.note{margin:20px 0 0;color:#bdaabc;font-size:12px;line-height:2}
+.bottom{margin-top:18px;color:#a994aa;font-size:12px}
+.done{font-size:clamp(22px,5vw,34px);color:#ffd5ed;font-weight:bold;line-height:1.7}
+@media(max-width:520px){body{padding:25px 12px}.count{gap:7px}.unit{padding:15px 2px 12px}.unit small{font-size:10px}.stats{gap:6px}.stat span{font-size:10px}.stat strong{font-size:15px}.progress-meta{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main class="wrap">
+<div class="pill"><span class="dot"></span><span>توقيت دمشق (UTC+3) · عدّاد حلا اللطيفة 🦢 ♥</span></div>
+<h1>الوقت الباقي لحتى حلا تحسن تاكل إندومي</h1>
+<div class="hero" aria-hidden="true">🤍 🦢</div>
+<p class="subtitle">باقي شوي وبتخلص السنة وبترجع الإندومي ✨ ♥ 🦢</p>
+<section class="card" aria-label="العد التنازلي لنهاية السنة">
+<div class="count">
+<div class="unit"><div class="num" id="days">--</div><small>أيام</small></div>
+<div class="unit"><div class="num" id="hours">--</div><small>ساعات</small></div>
+<div class="unit"><div class="num" id="minutes">--</div><small>دقائق</small></div>
+<div class="unit"><div class="num" id="seconds">--</div><small>ثواني</small></div>
+</div>
+<div class="progress-meta"><span>الوقت المنقضي من 2026: <b id="elapsed">—</b></span><span>الباقي للإندومي: <b id="remaining">—</b></span></div>
+<div class="track"><div class="bar" id="bar"></div></div>
+<div class="stats">
+<div class="stat"><span>❤️ إجمالي الثواني المتبقية</span><strong id="totalSeconds">—</strong></div>
+<div class="stat"><span>🦢 إجمالي الدقائق المتبقية</span><strong id="totalMinutes">—</strong></div>
+<div class="stat"><span>♥ إجمالي الساعات المتبقية</span><strong id="totalHours">—</strong></div>
+</div>
+</section>
+<p class="note" id="message">كل ثانية بتقرّبنا من إندومي حلا 🍜💗</p>
+<div class="bottom" id="clock">الوقت الحالي في دمشق: — · ♥ 🦢 ✨</div>
+</main>
+<script>
+(()=>{
+const end=new Date('2027-01-01T00:00:00+03:00').getTime();
+const start=new Date('2026-01-01T00:00:00+03:00').getTime();
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.floor(n).toLocaleString('en-US');
+function update(){
+const now=Date.now(),left=Math.max(0,end-now),elapsed=Math.min(end-start,Math.max(0,now-start));
+const d=Math.floor(left/86400000),h=Math.floor(left/3600000)%24,m=Math.floor(left/60000)%60,s=Math.floor(left/1000)%60;
+$('days').textContent=String(d).padStart(2,'0');$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0');
+$('elapsed').textContent=(elapsed/(end-start)*100).toFixed(3)+'%';$('remaining').textContent=(left/(end-start)*100).toFixed(3)+'%';$('bar').style.width=(elapsed/(end-start)*100)+'%';
+$('totalSeconds').textContent=fmt(left/1000);$('totalMinutes').textContent=fmt(left/60000);$('totalHours').textContent=fmt(left/3600000);
+$('clock').textContent='الوقت الحالي في دمشق: '+new Intl.DateTimeFormat('ar-SY',{timeZone:'Asia/Damascus',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true,year:'numeric',month:'long',day:'numeric'}).format(now)+' · ♥ 🦢 ✨';
+if(left===0){$('message').innerHTML='<span class="done">خلص الانتظار! حلا صار فيكي تاكلي إندومي 🍜🤍🦢✨</span>'}
+}
+update();setInterval(update,250);
+const sky=$('sky'),items=['❤️','💗','♥','🦢','✨','⭐','🤍','💖'];
+for(let i=0;i<46;i++){const el=document.createElement('span');el.className='float';el.textContent=items[Math.floor(Math.random()*items.length)];el.style.left=(Math.random()*100)+'%';el.style.fontSize=(13+Math.random()*19)+'px';el.style.animationDuration=(9+Math.random()*17)+'s';el.style.animationDelay=(-Math.random()*25)+'s';el.style.setProperty('--drift',(Math.random()*130-65)+'px');sky.appendChild(el)}
+for(let i=0;i<18;i++){const el=document.createElement('span');el.className='float';el.textContent='✦';el.style.left=Math.random()*100+'%';el.style.bottom=Math.random()*100+'%';el.style.animation='twinkle '+(1.5+Math.random()*3)+'s ease-in-out infinite alternate';el.style.opacity='.45';el.style.fontSize=(9+Math.random()*12)+'px';sky.appendChild(el)}
+})();
+</script>
+<style>@keyframes twinkle{from{opacity:.15;transform:scale(.65) rotate(0)}to{opacity:.9;transform:scale(1.35) rotate(35deg)}}</style>
+</body>
+</html>
