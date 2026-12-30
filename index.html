@@ -44,7 +44,7 @@ h1{font-size:clamp(25px,5vw,43px);line-height:1.5;margin:12px 0 0;font-weight:80
 .celebrate.show{display:block}
 .celebrate h2{margin:0 0 8px;color:#ffd2ed;font-size:clamp(24px,5vw,38px)}
 .celebrate p{color:#f4dff0;line-height:1.8;margin:8px 0 16px}
-.songbtn{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(100deg,#f17dbd,#a77aff);color:#260d2b;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 7px 22px #0004}
+.demo-btn{margin:18px 0 0;border:1px solid rgba(232,166,220,.35);border-radius:999px;padding:10px 17px;background:rgba(255,255,255,.06);color:#f4d8ee;font-weight:700;font-size:13px;cursor:pointer}.songbtn{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(100deg,#f17dbd,#a77aff);color:#260d2b;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 7px 22px #0004}
 .songframe{display:none;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:16px}
 .songframe.show{display:block}
 .confetti{position:fixed;top:-20px;z-index:9;pointer-events:none;animation:fall linear forwards}
@@ -83,6 +83,7 @@ h1{font-size:clamp(25px,5vw,43px);line-height:1.5;margin:12px 0 0;font-weight:80
 <button class="songbtn" id="playSong" type="button">شغّلي أغنية الاحتفال 🎶</button>
 <iframe class="songframe" id="songFrame" title="Treat You Better - Shawn Mendes" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen playsinline></iframe>
 </section>
+<button class="demo-btn" id="demoToggle" type="button" aria-pressed="false">✨ جرّبي الاحتفال</button>
 <div class="bottom" id="clock">الوقت الحالي في دمشق: — · ♥ 🦢 ✨</div>
 </main>
 <script>
@@ -109,6 +110,13 @@ frame.src='https://www.youtube-nocookie.com/embed/lY2yjAdbvdQ?autoplay=1&playsin
 }
 }
 update();setInterval(update,250);
+$('demoToggle').addEventListener('click',()=>{
+const panel=$('celebration'),button=$('demoToggle'),show=!panel.classList.contains('show');
+panel.classList.toggle('show',show);
+button.setAttribute('aria-pressed',String(show));
+button.textContent=show?'إخفاء معاينة الاحتفال':'✨ جرّبي الاحتفال';
+if(show)confetti();
+});
 $('playSong').addEventListener('click',()=>{
 const frame=$('songFrame');
 frame.src='https://www.youtube-nocookie.com/embed/lY2yjAdbvdQ?autoplay=1&playsinline=1&rel=0';
