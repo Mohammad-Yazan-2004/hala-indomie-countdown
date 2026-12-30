@@ -40,6 +40,16 @@ h1{font-size:clamp(25px,5vw,43px);line-height:1.5;margin:12px 0 0;font-weight:80
 .note{margin:20px 0 0;color:#bdaabc;font-size:12px;line-height:2}
 .bottom{margin-top:18px;color:#a994aa;font-size:12px}
 .done{font-size:clamp(22px,5vw,34px);color:#ffd5ed;font-weight:bold;line-height:1.7}
+.celebrate{display:none;margin:22px auto 0;padding:20px;border:1px solid rgba(255,190,230,.35);border-radius:20px;background:rgba(60,24,64,.82);box-shadow:0 0 35px #ed78bd55;animation:pop .7s ease both}
+.celebrate.show{display:block}
+.celebrate h2{margin:0 0 8px;color:#ffd2ed;font-size:clamp(24px,5vw,38px)}
+.celebrate p{color:#f4dff0;line-height:1.8;margin:8px 0 16px}
+.songbtn{border:0;border-radius:999px;padding:13px 22px;background:linear-gradient(100deg,#f17dbd,#a77aff);color:#260d2b;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 7px 22px #0004}
+.songframe{display:none;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:16px}
+.songframe.show{display:block}
+.confetti{position:fixed;top:-20px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--x),110vh,0) rotate(800deg);opacity:.85}}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 @media(max-width:520px){body{padding:25px 12px}.count{gap:7px}.unit{padding:15px 2px 12px}.unit small{font-size:10px}.stats{gap:6px}.stat span{font-size:10px}.stat strong{font-size:15px}.progress-meta{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
@@ -67,6 +77,12 @@ h1{font-size:clamp(25px,5vw,43px);line-height:1.5;margin:12px 0 0;font-weight:80
 </div>
 </section>
 <p class="note" id="message">كل ثانية بتقرّبنا من إندومي حلا 🍜💗</p>
+<section class="celebrate" id="celebration" aria-live="polite">
+<h2>حلااا! خلص الانتظار! 🎉</h2>
+<p>رجع الإندومي رسميّاً! 🍜🤍🦢✨<br>وهلأ وقت أغنية الاحتفال: <b>Treat You Better – Shawn Mendes</b></p>
+<button class="songbtn" id="playSong" type="button">شغّلي أغنية الاحتفال 🎶</button>
+<iframe class="songframe" id="songFrame" title="Treat You Better - Shawn Mendes" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen playsinline></iframe>
+</section>
 <div class="bottom" id="clock">الوقت الحالي في دمشق: — · ♥ 🦢 ✨</div>
 </main>
 <script>
@@ -82,9 +98,35 @@ $('days').textContent=String(d).padStart(2,'0');$('hours').textContent=String(h)
 $('elapsed').textContent=(elapsed/(end-start)*100).toFixed(3)+'%';$('remaining').textContent=(left/(end-start)*100).toFixed(3)+'%';$('bar').style.width=(elapsed/(end-start)*100)+'%';
 $('totalSeconds').textContent=fmt(left/1000);$('totalMinutes').textContent=fmt(left/60000);$('totalHours').textContent=fmt(left/3600000);
 $('clock').textContent='الوقت الحالي في دمشق: '+new Intl.DateTimeFormat('ar-SY',{timeZone:'Asia/Damascus',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true,year:'numeric',month:'long',day:'numeric'}).format(now)+' · ♥ 🦢 ✨';
-if(left===0){$('message').innerHTML='<span class="done">خلص الانتظار! حلا صار فيكي تاكلي إندومي 🍜🤍🦢✨</span>'}
+if(left===0){
+$('message').innerHTML='<span class="done">خلص الانتظار! 🤍🦢✨</span>';
+if(!$('celebration').classList.contains('show')){
+$('celebration').classList.add('show');
+confetti();
+const frame=$('songFrame');
+frame.src='https://www.youtube-nocookie.com/embed/lY2yjAdbvdQ?autoplay=1&playsinline=1&rel=0';
+}
+}
 }
 update();setInterval(update,250);
+$('playSong').addEventListener('click',()=>{
+const frame=$('songFrame');
+frame.src='https://www.youtube-nocookie.com/embed/lY2yjAdbvdQ?autoplay=1&playsinline=1&rel=0';
+frame.classList.add('show');
+});
+function confetti(){
+const symbols=['❤️','💗','✨','⭐','🦢','🎉','🤍'];
+for(let i=0;i<85;i++){
+const el=document.createElement('span');el.className='confetti';
+el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+el.style.left=Math.random()*100+'vw';
+el.style.fontSize=(14+Math.random()*22)+'px';
+el.style.animationDuration=(3+Math.random()*4)+'s';
+el.style.setProperty('--x',(Math.random()*240-120)+'px');
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),7500);
+}
+}
 const sky=$('sky'),items=['❤️','💗','♥','🦢','✨','⭐','🤍','💖'];
 for(let i=0;i<46;i++){const el=document.createElement('span');el.className='float';el.textContent=items[Math.floor(Math.random()*items.length)];el.style.left=(Math.random()*100)+'%';el.style.fontSize=(13+Math.random()*19)+'px';el.style.animationDuration=(9+Math.random()*17)+'s';el.style.animationDelay=(-Math.random()*25)+'s';el.style.setProperty('--drift',(Math.random()*130-65)+'px');sky.appendChild(el)}
 for(let i=0;i<18;i++){const el=document.createElement('span');el.className='float';el.textContent='✦';el.style.left=Math.random()*100+'%';el.style.bottom=Math.random()*100+'%';el.style.animation='twinkle '+(1.5+Math.random()*3)+'s ease-in-out infinite alternate';el.style.opacity='.45';el.style.fontSize=(9+Math.random()*12)+'px';sky.appendChild(el)}
